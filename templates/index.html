@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shelf</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&family=Newsreader:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="wrap">
+  <h1>Shelf</h1>
+  <p class="lede">Books you want to read, are reading, and have finished.</p>
+  <form id="add">
+    <input name="title" placeholder="Title" aria-label="Title" required>
+    <input name="author" placeholder="Author" aria-label="Author">
+    <select name="status" aria-label="Status">
+      <option value="want">Want to read</option>
+      <option value="reading">Reading</option>
+      <option value="done">Finished</option>
+    </select>
+    <button class="add">Add book</button>
+  </form>
+  <p id="note" role="alert"></p>
+  <nav>
+    <button data-filter="all" class="on">All<span>0</span></button>
+    <button data-filter="want">Want to read<span>0</span></button>
+    <button data-filter="reading">Reading<span>0</span></button>
+    <button data-filter="done">Finished<span>0</span></button>
+  </nav>
+  <ul id="list"></ul>
+</div>
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
