@@ -52,6 +52,7 @@ def index():
     return render_template("index.html")
 
 
+# adding and sowing books via api 
 @app.route("/api/books", methods=["GET", "POST"])
 def books():
     db = get_db()
